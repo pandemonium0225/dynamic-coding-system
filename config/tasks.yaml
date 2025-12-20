@@ -1,0 +1,95 @@
+# ===================================
+# Dynamic Coding System - Tasks Configuration
+# ===================================
+#
+# NOTE: This file only contains STATIC tasks (planning phase).
+# Code generation and testing tasks are created DYNAMICALLY in crew.py
+# based on the architecture design output.
+#
+# ===================================
+
+# ===================================
+# PHASE 1: Architecture Planning (Static Task)
+# ===================================
+architecture_planning:
+  description: >
+    Analyze the following requirements and design a complete system architecture.
+
+    **Requirements:**
+    {requirements}
+
+    **Your Task:**
+    Design a modular system by identifying:
+    1. All necessary Python modules (files) needed
+    2. Each module's type (model, service, api, utility, etc.)
+    3. Classes and functions each module should contain
+    4. Dependencies between modules (which modules import which)
+    5. External packages required (fastapi, pydantic, etc.)
+
+    **Design Principles:**
+    - Follow separation of concerns (models, services, api layers)
+    - Minimize coupling between modules
+    - Ensure no circular dependencies
+    - Use clear, descriptive module names
+    - Consider testability
+
+    **CRITICAL OUTPUT FORMAT:**
+    You MUST output valid JSON matching this structure:
+    {{
+      "project_name": "string",
+      "description": "string",
+      "architecture_pattern": "layered",
+      "python_version": "3.11",
+      "modules": [
+        {{
+          "filename": "models/user.py",
+          "module_type": "model",
+          "purpose": "User data model and database schema",
+          "classes": ["User", "UserCreate"],
+          "functions": [],
+          "dependencies": [],
+          "imports": ["pydantic", "sqlalchemy"],
+          "priority": "critical",
+          "estimated_lines": 50,
+          "requires_unit_test": true
+        }}
+      ],
+      "external_dependencies": ["fastapi", "pydantic", "sqlalchemy"]
+    }}
+
+  expected_output: >
+    A SystemArchitecture JSON object containing:
+    - project_name: The name of the project
+    - description: Brief description of the system
+    - architecture_pattern: The architectural pattern used (e.g., "layered")
+    - modules: List of CodeFile objects with complete specifications
+    - python_version: Target Python version
+    - external_dependencies: List of required external packages
+
+    The JSON must be valid and parseable by the SystemArchitecture Pydantic model.
+
+  agent: software_architect
+
+  # NOTE: output_pydantic will be set programmatically in crew.py
+  # output_pydantic: SystemArchitecture
+
+
+# ===================================
+# PHASE 2 TASKS (Created Dynamically)
+# ===================================
+#
+# The following tasks are NOT defined here but are created dynamically
+# in crew.py based on the architecture planning output:
+#
+# - code_implementation_[module_name]:
+#     For each module in the architecture, a task is created to implement
+#     the code according to the design specification.
+#
+# - unit_testing_[module_name]:
+#     For each module requiring tests, a task is created to write
+#     comprehensive pytest test suites.
+#
+# - integration_task:
+#     A final task to create main.py, README.md, and requirements.txt
+#
+# ===================================
