@@ -4,13 +4,12 @@ A sophisticated multi-agent code generation system built with CrewAI that dynami
 
 ## Features
 
-- **Structured Architecture Design**: Uses Pydantic models to enforce structured outputs from AI agents
-- **Dynamic Task Creation**: Automatically generates code tasks based on architecture design
-- **Dependency Management**: Implements topological sorting to handle module dependencies correctly
-- **Multi-Module Support**: Generates complete systems with multiple interconnected files
-- **Automated Testing**: Creates comprehensive pytest test suites for all modules
-- **Code Validation**: Validates syntax and structure of generated code
-- **Two-Phase Execution**: Separates planning from implementation for better control
+- **Autonomous Code Review**: Integrated a Senior Code Reviewer agent using **GPT-5.2-Pro** to audit code for security and quality.
+- **Self-Healing Workflow**: Automatically triggers a **Refactor Loop** when critical issues (e.g., security vulnerabilities, logic errors) are detected.
+- **Web-Augmented Review**: Uses **Serper API** to fetch the latest security advisories and Python best practices during the review process.
+- **Structured Architecture Design**: Uses Pydantic models to enforce structured outputs from AI agents.
+- **Dependency Management**: Implements topological sorting to handle module dependencies correctly.
+- **Automated Testing**: Creates comprehensive pytest test suites for all modules.
 
 ## Architecture
 
@@ -23,37 +22,14 @@ Requirements (Natural Language)
 │  Phase 1: Planning        │
 │  - Software Architect     │
 │  - Structured Output      │
-│    (Pydantic)             │
-└───────────────────────────┘
-        ↓
-  SystemArchitecture
-  (List of modules with
-   dependencies)
-        ↓
-┌───────────────────────────┐
-│  Topological Sort         │
-│  - Order by dependencies  │
-│  - Detect cycles          │
 └───────────────────────────┘
         ↓
 ┌───────────────────────────┐
-│  Phase 2: Execution       │
-│  - Backend Developer      │
-│  - QA Engineer            │
-│  - Dynamic Tasks          │
-└───────────────────────────┘
-        ↓
-┌───────────────────────────┐
-│  Code Validation          │
-│  - Syntax checking        │
-│  - Structure validation   │
-└───────────────────────────┘
-        ↓
-┌───────────────────────────┐
-│  Integration              │
-│  - main.py                │
-│  - README.md              │
-│  - requirements.txt       │
+│  Phase 2: Execution Loop  │
+│  1. Implementation Task   │
+│  2. Review Task (Web Search)  ←─┐
+│  3. Decision (Critical?)  ──┘ (Refactor)
+│  4. QA Task (Unit Tests)  │
 └───────────────────────────┘
         ↓
    Complete System
@@ -62,33 +38,27 @@ Requirements (Natural Language)
 ### Key Components
 
 **Agents** (defined in `config/agents.yaml`):
-- `software_architect` - Designs system architecture with structured outputs
-- `backend_developer` - Implements Python modules
-- `qa_engineer` - Writes comprehensive tests
-- `integration_engineer` - Creates integration files
-
-**Models** (`src/dynamic_coding_system/models.py`):
-- `CodeFile` - Specification for a single module
-- `SystemArchitecture` - Complete system design
-- Includes validators to prevent duplicate filenames and ensure dependencies exist
-
-**Utilities**:
-- `topology_sort.py` - Kahn's Algorithm for dependency ordering
-- `code_validator.py` - Syntax and structure validation
+- `software_architect` - Designs system architecture.
+- `backend_developer` - Implements and refactors Python modules.
+- `code_reviewer` - Performs web-augmented security and quality audits.
+- `qa_engineer` - Writes comprehensive tests.
+- `integration_engineer` - Creates final assembly files.
 
 ## Installation
 
 ### Prerequisites
 
 - Python 3.10, 3.11, or 3.12
-- OpenAI API key (for GPT-4o)
+- OpenAI API key (for GPT-4o / GPT-5.2)
 - Anthropic API key (for Claude Sonnet)
+- Serper API key (for Web Search)
 
 ### Setup
 
-1. **Clone or navigate to the project directory**:
+1. **Clone the repository**:
    ```bash
-   cd 3_crew/dynamic_coding_system
+   git clone https://github.com/pandemonium0225/dynamic-coding-system.git
+   cd dynamic-coding-system
    ```
 
 2. **Install dependencies**:
@@ -106,6 +76,7 @@ Requirements (Natural Language)
    ```bash
    OPENAI_API_KEY=your-openai-key-here
    ANTHROPIC_API_KEY=your-anthropic-key-here
+   SERPER_API_KEY=your-serper-key-here
    ```
 
 ## Usage
